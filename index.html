@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ProCalc - a free, attractive, responsive calculator website with basic, scientific, GST, EMI, percentage, and student tools." />
+  <title>ProCalc</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <h1>ProCalc</h1>
+        <p>Fast, clean, student-friendly calculators</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="ghost-btn" type="button">🌙 Theme</button>
+        <button id="premiumToggle" class="accent-btn" type="button">Go Premium</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div>
+        <span class="badge">Free + Premium</span>
+        <h2>One website for everyday calculations</h2>
+        <p>
+          Basic math, scientific tools, GST, EMI, percentages, attendance, and more.
+          Designed to stay simple, mobile-friendly, and free to host.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div><strong>0</strong><span>Hosting cost</span></div>
+        <div><strong>Free</strong><span>Core tools</span></div>
+        <div><strong>Ads</strong><span>Ready layout</span></div>
+      </div>
+    </section>
+
+    <div class="ad-slot">Advertisement Slot — Top Banner</div>
+
+    <main class="layout">
+      <section class="panel calculator-panel">
+        <div class="panel-head">
+          <h3>Calculator</h3>
+          <div class="panel-head-actions">
+            <button id="copyBtn" class="small-btn" type="button">Copy</button>
+            <button id="clearHistoryBtn" class="small-btn" type="button">Clear History</button>
+          </div>
+        </div>
+
+        <div class="display-wrap">
+          <input id="expression" class="display" type="text" inputmode="decimal" autocomplete="off" placeholder="0" />
+          <div class="result-row">
+            <span>Result</span>
+            <strong id="result">0</strong>
+          </div>
+        </div>
+
+        <div class="calculator-grid">
+          <button data-action="clear" class="op">C</button>
+          <button data-action="backspace" class="op">⌫</button>
+          <button data-action="insert" data-value="(" class="op">(</button>
+          <button data-action="insert" data-value=")" class="op">)</button>
+
+          <button data-action="insert" data-value="sin(" class="fn">sin</button>
+          <button data-action="insert" data-value="cos(" class="fn">cos</button>
+          <button data-action="insert" data-value="tan(" class="fn">tan</button>
+          <button data-action="insert" data-value="/" class="op">÷</button>
+
+          <button data-action="insert" data-value="7">7</button>
+          <button data-action="insert" data-value="8">8</button>
+          <button data-action="insert" data-value="9">9</button>
+          <button data-action="insert" data-value="*">×</button>
+
+          <button data-action="insert" data-value="4">4</button>
+          <button data-action="insert" data-value="5">5</button>
+          <button data-action="insert" data-value="6">6</button>
+          <button data-action="insert" data-value="-">−</button>
+
+          <button data-action="insert" data-value="1">1</button>
+          <button data-action="insert" data-value="2">2</button>
+          <button data-action="insert" data-value="3">3</button>
+          <button data-action="insert" data-value="+">+</button>
+
+          <button data-action="insert" data-value="0">0</button>
+          <button data-action="insert" data-value=".">.</button>
+          <button data-action="insert" data-value="^">xʸ</button>
+          <button data-action="calculate" class="equals">=</button>
+
+          <button data-action="insert" data-value="sqrt(" class="fn">√</button>
+          <button data-action="insert" data-value="log(" class="fn">log</button>
+          <button data-action="insert" data-value="ln(" class="fn">ln</button>
+          <button data-action="insert" data-value="pi" class="fn">π</button>
+        </div>
+
+        <p class="hint">Keyboard supported: Enter, Backspace, Esc, and normal typing.</p>
+      </section>
+
+      <aside class="panel tools-panel">
+        <section class="tool-card">
+          <h3>GST / Tax Calculator</h3>
+          <div class="tool-grid">
+            <input id="taxAmount" type="number" step="0.01" placeholder="Amount" />
+            <input id="taxRate" type="number" step="0.01" placeholder="GST %" />
+          </div>
+          <button id="taxBtn" class="primary-btn" type="button">Calculate GST</button>
+          <p id="taxResult" class="tool-result"></p>
+        </section>
+
+        <section class="tool-card">
+          <h3>EMI Calculator</h3>
+          <div class="tool-grid">
+            <input id="loanAmount" type="number" step="0.01" placeholder="Loan amount" />
+            <input id="interestRate" type="number" step="0.01" placeholder="Interest % p.a." />
+            <input id="loanMonths" type="number" step="1" placeholder="Months" />
+          </div>
+          <button id="emiBtn" class="primary-btn" type="button">Calculate EMI</button>
+          <p id="emiResult" class="tool-result"></p>
+        </section>
+
+        <section class="tool-card">
+          <h3>Percentage Calculator</h3>
+          <div class="tool-grid two">
+            <input id="partValue" type="number" step="0.01" placeholder="Part" />
+            <input id="wholeValue" type="number" step="0.01" placeholder="Whole" />
+          </div>
+          <button id="percentBtn" class="primary-btn" type="button">Calculate %</button>
+          <p id="percentResult" class="tool-result"></p>
+        </section>
+
+        <section class="tool-card">
+          <h3>Attendance Calculator</h3>
+          <div class="tool-grid">
+            <input id="attendedClasses" type="number" step="1" placeholder="Attended" />
+            <input id="totalClasses" type="number" step="1" placeholder="Total" />
+          </div>
+          <button id="attendanceBtn" class="primary-btn" type="button">Calculate Attendance</button>
+          <p id="attendanceResult" class="tool-result"></p>
+        </section>
+
+        <section class="tool-card premium-card" id="premiumCard">
+          <div class="premium-header">
+            <h3>Premium Features</h3>
+            <span class="lock">🔒</span>
+          </div>
+          <ul class="premium-list">
+            <li>Ad-free mode</li>
+            <li>Export history</li>
+            <li>Extra memory slots</li>
+            <li>Custom themes</li>
+          </ul>
+          <button id="unlockBtn" class="accent-btn full" type="button">Unlock Premium</button>
+          <p class="premium-note">This demo uses local storage only. No payment gateway is included.</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="history-section panel">
+      <div class="panel-head">
+        <h3>History</h3>
+        <span id="premiumStatus" class="status-pill">Free mode</span>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <div class="ad-slot">Advertisement Slot — Bottom Banner</div>
+
+    <footer class="footer">
+      <p>Built with HTML, CSS, and vanilla JavaScript. Ready for free hosting on GitHub Pages, Netlify, or Vercel.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
